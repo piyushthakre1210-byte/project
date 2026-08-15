@@ -1,0 +1,9 @@
+// Top-level build file for Android project (Gradle 8.x compatible)
+plugins {
+    id 'com.android.application' version '8.2.2' apply false
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+

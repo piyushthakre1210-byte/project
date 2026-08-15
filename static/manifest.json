@@ -1,0 +1,43 @@
+{
+  "name": "ArogyaRescue — National 108 Emergency Response",
+  "short_name": "ArogyaRescue",
+  "id": "https://emergency.arogyarescue.in/",
+  "description": "India's National 108 Emergency Ambulance Dispatch Network & Automated WhatsApp SOS Broadcast at emergency.arogyarescue.in",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#dc2626",
+  "categories": ["medical", "health", "utilities", "safety"],
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Trigger 108 Emergency SOS",
+      "short_name": "Emergency SOS",
+      "description": "Instantly dispatch nearest ambulance and send automated WhatsApp alert without password",
+      "url": "/#sos",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Paramedic Crew Portal",
+      "short_name": "Paramedic Portal",
+      "description": "Access active ambulance rescue missions",
+      "url": "/#paramedic",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

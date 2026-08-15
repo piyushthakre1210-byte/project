@@ -1,0 +1,318 @@
+/* ArogyaRescue Design System & Responsive Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --radius: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --background: oklch(98.5% .005 240);
+  --foreground: oklch(19% .03 258);
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(19% .03 258);
+  --primary: oklch(56% .23 27);
+  --primary-foreground: oklch(99% .005 20);
+  --secondary: oklch(95% .02 250);
+  --secondary-foreground: oklch(25% .04 258);
+  --muted: oklch(95.5% .01 250);
+  --muted-foreground: oklch(52% .03 256);
+  --accent: oklch(62% .13 195);
+  --accent-foreground: oklch(99% .005 200);
+  --destructive: oklch(56% .23 27);
+  --destructive-foreground: oklch(99% .005 20);
+  --border: oklch(90% .015 250);
+  --input: oklch(90% .015 250);
+  --ring: oklch(56% .23 27);
+  --success: oklch(62% .15 155);
+  --success-foreground: oklch(99% .005 155);
+  --warning: oklch(75% .16 75);
+  --warning-foreground: oklch(20% .04 75);
+  --navy: oklch(23% .045 258);
+  --navy-foreground: oklch(97% .01 250);
+  --gradient-sos: radial-gradient(circle at 35% 25%, oklch(68% .21 32), oklch(50% .23 27) 70%);
+  --gradient-navy: linear-gradient(160deg, oklch(26% .05 258), oklch(17% .035 258));
+  --shadow-sos: 0 18px 50px -12px oklch(56% .23 27 / .65);
+  --shadow-card: 0 8px 24px -14px oklch(23% .045 258 / .45);
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-color: var(--border);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Hide scrollbars for clean tab navigation on touch devices */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glass & Card Surfaces */
+.surface-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.panel-navy {
+  background: var(--gradient-navy);
+  color: var(--navy-foreground);
+}
+
+/* SOS Orb Button & Continuous 2s Hold Animations */
+.sos-orb {
+  background: var(--gradient-sos);
+  box-shadow: var(--shadow-sos);
+  color: var(--primary-foreground);
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none; /* Prevents scrolling while holding */
+  -webkit-user-select: none;
+}
+
+.sos-orb.holding {
+  transform: scale(0.96);
+  box-shadow: 0 0 45px rgba(220, 38, 38, 0.9);
+}
+
+@keyframes sos-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: 2s cubic-bezier(0.4, 0, 0.6, 1) infinite sos-pulse;
+}
+
+/* App Header & Responsive Navigation Bar */
+.app-header {
+  background: var(--gradient-navy);
+  color: var(--navy-foreground);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.role-switcher-bar {
+  background: oklch(18% .035 258);
+  border-bottom: 1px solid oklch(30% .04 258);
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.role-tab {
+  background: transparent;
+  border: none;
+  color: oklch(75% .02 250);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 2px solid transparent;
+  flex-shrink: 0;
+}
+
+.role-tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.role-tab.active {
+  color: #fff;
+  border-bottom-color: var(--primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Map Containers */
+#leaflet-map {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  z-index: 1;
+  background: #e2e8f0;
+}
+
+.leaflet-container {
+  background-color: #e2e8f0;
+  font-family: var(--font-sans);
+}
+
+.custom-map-pin, .custom-amb-pin, .custom-hosp-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 25, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 99999 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.modal-content {
+  border-radius: var(--radius-xl);
+  max-width: 480px;
+  width: 100%;
+  padding: 20px;
+  position: relative;
+  z-index: 100000 !important;
+  animation: modal-enter 0.2s ease-out;
+  margin: auto;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Inbound Ambulance Telemetry Card & Badges */
+.ambulance-inbound-card {
+  background: #ffffff;
+  border: 2px solid #ef4444;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 30px -8px rgba(239, 68, 68, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.siren-beacon-pulse {
+  animation: beacon-glow 1.2s infinite ease-in-out alternate;
+}
+
+@keyframes beacon-glow {
+  0% {
+    box-shadow: 0 0 5px #ef4444, inset 0 0 5px #ef4444;
+    border-color: #ef4444;
+  }
+  50% {
+    box-shadow: 0 0 16px #3b82f6, inset 0 0 8px #3b82f6;
+    border-color: #3b82f6;
+  }
+  100% {
+    box-shadow: 0 0 20px #ef4444, inset 0 0 10px #ef4444;
+    border-color: #ef4444;
+  }
+}
+
+.equipment-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  transition: all 0.15s ease;
+}
+
+.equipment-pill:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Night Rescue Strobe Beacon Screen */
+.night-strobe-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  animation: strobe-flash 0.6s infinite steps(1);
+}
+
+@keyframes strobe-flash {
+  0%, 49% {
+    background-color: #ffffff;
+    color: #000000;
+  }
+  50%, 100% {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+}
+
+/* Medical Profile Saved Notification Bar */
+#profile-saved-bar {
+  transform: translate(-50%, -18px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 20px 50px -10px rgba(16, 185, 129, 0.4), 0 0 20px 0 rgba(16, 185, 129, 0.2);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease-out;
+}
+
+#profile-saved-bar.show {
+  transform: translate(-50%, 0) scale(1) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+

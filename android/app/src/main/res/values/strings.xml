@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">ArogyaRescue</string>
+    <string name="official_domain">https://emergency.arogyarescue.in</string>
+    
+    <!-- Configurable Local / Cloud Backend Server URL -->
+    <!-- For Android Emulator use 10.0.2.2:5500, for Wi-Fi use your PC's IP, or Cloud -->
+    <string name="server_url">http://10.0.2.2:5500</string>
+    <string name="server_url_lan">http://10.36.91.244:5500</string>
+    <string name="server_url_cloud">https://emergency.arogyarescue.in</string>
+
+    <string name="sos_hotline_ambulance">108</string>
+    <string name="sos_hotline_unified">112</string>
+    <string name="sos_hotline_police">100</string>
+</resources>
